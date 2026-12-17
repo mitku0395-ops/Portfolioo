@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Mitku Zerefaw, B.Sc. in Information Systems student at the University of Gondar (UoG), Ethiopia." />
+  <title>Mitku Zerefaw | Information Systems Portfolio — University of Gondar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary:#0b1120; --bg-secondary:#111827; --bg-card:rgba(17,24,39,.88);
+      --bg-elevated:#1e293b; --text-primary:#f8fafc; --text-secondary:#cbd5e1;
+      --text-muted:#94a3b8; --accent:#eab308; --accent-hover:#facc15;
+      --accent-soft:rgba(234,179,8,.14); --accent-contrast:#0b1120;
+      --border:rgba(148,163,184,.18); --border-strong:rgba(234,179,8,.42);
+      --shadow:0 14px 34px -10px rgba(0,0,0,.55);
+      --success:#22c55e; --error:#f87171;
+      --radius-sm:8px; --radius-md:14px; --radius-lg:20px; --transition:.24s ease;
+    }
+    html[data-theme="light"] {
+      --bg-primary:#f8fafc; --bg-secondary:#eef2f6; --bg-card:rgba(255,255,255,.94);
+      --bg-elevated:#f1f5f9; --text-primary:#0f172a; --text-secondary:#334155;
+      --text-muted:#64748b; --accent:#b45309; --accent-hover:#92400e;
+      --accent-soft:rgba(180,83,9,.11); --accent-contrast:#ffffff;
+      --border:rgba(15,23,42,.13); --border-strong:rgba(180,83,9,.36);
+      --shadow:0 12px 28px -10px rgba(15,23,42,.14);
+      --success:#15803d; --error:#dc2626;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+      background-color:var(--bg-primary);color:var(--text-primary);
+      line-height:1.65;overflow-x:hidden;
+      transition:background-color var(--transition),color var(--transition)}
+    h1,h2,h3,h4{font-family:'Plus Jakarta Sans','Inter',sans-serif;
+      line-height:1.25;letter-spacing:-.02em}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font-family:inherit}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+    section{padding:84px 0}
+    .section-header{margin-bottom:36px}
+    .section-tag{display:inline-block;font-size:.78rem;font-weight:700;
+      text-transform:uppercase;letter-spacing:.1em;color:var(--accent);
+      background:var(--accent-soft);border:1px solid var(--border-strong);
+      padding:4px 12px;border-radius:999px;margin-bottom:10px}
+    .section-title{font-size:clamp(1.65rem,3.2vw,2.25rem);font-weight:800;margin-bottom:8px}
+    .section-subtitle{color:var(--text-secondary);max-width:620px;font-size:.98rem}
+
+    header{position:sticky;top:0;z-index:900;
+      background:var(--bg-primary);
+      background:color-mix(in srgb, var(--bg-primary) 88%, transparent);
+      backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem;flex-shrink:0}
+    .brand-badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#f59e0b);
+      color:var(--accent-contrast);font-weight:800;font-size:.9rem;overflow:hidden}
+    .brand-badge img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+    .nav-links{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav-links a{padding:7px 11px;border-radius:var(--radius-sm);font-size:.88rem;
+      font-weight:500;color:var(--text-secondary);white-space:nowrap;flex-shrink:0;
+      transition:color var(--transition),background var(--transition)}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);background:var(--accent-soft)}
+    .theme-toggle{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+      background:var(--bg-card);color:var(--text-primary);display:grid;place-items:center;
+      cursor:pointer;flex-shrink:0;transition:border-color var(--transition),transform var(--transition)}
+    .theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:11px 20px;border-radius:10px;font-weight:600;font-size:.93rem;
+      border:1px solid transparent;cursor:pointer;transition:all var(--transition)}
+    .btn-primary{background:var(--accent);color:var(--accent-contrast)}
+    .btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+    .btn-secondary{background:var(--bg-card);color:var(--text-primary);border-color:var(--border)}
+    .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-sm{padding:8px 14px;font-size:.85rem}
+
+    .hero{padding:64px 0 56px;
+      background:radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 42%),
+                 radial-gradient(circle at 12% 85%, rgba(56,189,248,.08), transparent 40%)}
+    .hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:36px;align-items:center}
+    .hero-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;
+      border-radius:999px;background:var(--accent-soft);border:1px solid var(--border-strong);
+      color:var(--accent);font-size:.84rem;font-weight:600;margin-bottom:16px}
+    .hero h1{font-size:clamp(2.2rem,4.8vw,3.35rem);font-weight:800;margin-bottom:10px}
+    .hero-role{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:600;color:var(--accent);margin-bottom:14px}
+    .hero-desc{color:var(--text-secondary);font-size:1rem;max-width:580px;margin-bottom:24px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+    .hero-card{background:var(--bg-card);border:1px solid var(--border);
+      border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow);text-align:center}
+
+    /* ID Number Badge below Mitku Zerefaw */
+    .profile-id-badge{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:4px 14px;margin:6px auto 10px;border-radius:999px;
+      background:var(--accent-soft);border:1px solid var(--border-strong);
+      color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.04em;
+    }
+
+    .avatar-wrap{position:relative;width:148px;height:148px;margin:0 auto 18px}
+    .avatar {
+      width: 148px; height: 148px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-elevated), var(--bg-secondary));
+      border: 3px solid var(--border-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      display: grid; place-items: center; overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.6rem; font-weight: 800; color: var(--accent);
+    }
+    .avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 22%;
+      display: block;
+    }
+    .avatar-upload-btn {
+      position: absolute; bottom: -2px; right: -2px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-contrast);
+      border: 2px solid var(--bg-primary);
+      display: grid; place-items: center; cursor: pointer;
+      font-size: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.4);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .avatar-upload-btn:hover { transform: scale(1.08); background: var(--accent-hover); }
+
+    .hero-card h2{font-size:1.2rem;margin-bottom:4px}
+    .hero-card p{color:var(--text-muted);font-size:.9rem;margin-bottom:18px}
+    .hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:left}
+    .stat-box{background:var(--bg-elevated);border:1px solid var(--border);
+      border-radius:var(--radius-sm);padding:12px}
+    .stat-val{font-weight:800;font-size:1.05rem;color:var(--accent)}
+    .stat-label{font-size:.78rem;color:var(--text-muted)}
+
+    .about-edu-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
+    .card{background:var(--bg-card);border:1px solid var(--border);
+      border-radius:var(--radius-md);padding:22px;box-shadow:var(--shadow)}
+    .about-text{color:var(--text-secondary);font-size:.98rem}
+    .edu-badge{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);
+      background:var(--accent-soft);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+    .edu-card h3{font-size:1.12rem;margin-bottom:4px}
+    .edu-school{color:var(--text-secondary);font-size:.92rem;font-weight:500;margin-bottom:4px}
+    .edu-meta{color:var(--text-muted);font-size:.85rem}
+
+    #skills{background:var(--bg-secondary)}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .skill-item{background:var(--bg-card);border:1px solid var(--border);
+      border-radius:var(--radius-md);padding:18px}
+    .skill-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+    .skill-name{font-weight:600;font-size:.95rem}
+    .skill-pct{font-weight:700;font-size:.88rem;color:var(--accent)}
+    .progress-track{width:100%;height:8px;border-radius:999px;background:var(--bg-elevated);overflow:hidden}
+    .progress-fill{height:100%;width:0;border-radius:999px;
+      background:linear-gradient(90deg,var(--accent),#f59e0b);
+      transition:width .8s cubic-bezier(.22,1,.36,1)}
+
+    .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+    .filter-btn{padding:7px 15px;border-radius:999px;border:1px solid var(--border);
+      background:var(--bg-card);color:var(--text-secondary);font-size:.86rem;
+      font-weight:600;cursor:pointer;transition:all var(--transition)}
+    .filter-btn:hover,.filter-btn.active{background:var(--accent);
+      color:var(--accent-contrast);border-color:var(--accent)}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+    .project-card{background:var(--bg-card);border:1px solid var(--border);
+      border-radius:var(--radius-md);padding:22px;display:flex;flex-direction:column;
+      justify-content:space-between;gap:16px;box-shadow:var(--shadow);
+      transition:transform var(--transition),border-color var(--transition)}
+    .project-card:hover{transform:translateY(-3px);border-color:var(--border-strong)}
+    .project-card.hidden{display:none}
+    .project-type{font-size:.76rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:.06em;color:var(--accent);margin-bottom:6px}
+    .project-card h3{font-size:1.14rem;margin-bottom:8px}
+    .project-card p{color:var(--text-secondary);font-size:.92rem}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .tag{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:6px;
+      background:var(--bg-elevated);color:var(--text-secondary);border:1px solid var(--border)}
+
+    #certifications{background:var(--bg-secondary)}
+    .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+    .cert-card{background:var(--bg-card);border:1px solid var(--border);
+      border-radius:var(--radius-md);padding:22px;display:flex;flex-direction:column;
+      justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
+    .cert-issuer{font-size:.8rem;font-weight:700;color:var(--accent);
+      text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+    .cert-card h3{font-size:1.15rem;margin-bottom:6px}
+    .cert-meta{color:var(--text-muted);font-size:.86rem;margin-bottom:10px}
+    .cert-desc{color:var(--text-secondary);font-size:.92rem}
+
+    .contact-grid{display:grid;grid-template-columns:.95fr 1.25fr;gap:24px;align-items:start}
+    .contact-channels{display:flex;flex-direction:column;gap:14px}
+    .channel-box{background:var(--bg-card);border:1px solid var(--border);
+      border-radius:var(--radius-md);padding:16px 18px}
+    .channel-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+      color:var(--text-muted);font-weight:700;margin-bottom:4px}
+    .channel-value{font-weight:600;font-size:.96rem;word-break:break-word;margin-bottom:10px}
+    .channel-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
+    .form-control{width:100%;padding:11px 14px;border-radius:10px;
+      border:1px solid var(--border);background:var(--bg-elevated);
+      color:var(--text-primary);font-size:.94rem;transition:border-color var(--transition)}
+    .form-control:focus{border-color:var(--accent);outline:none}
+    textarea.form-control{min-height:120px;resize:vertical}
+    .form-status{margin-top:12px;font-size:.9rem;font-weight:600;min-height:22px}
+    .form-status.success{color:var(--success)}
+    .form-status.error{color:var(--error)}
+
+    footer{border-top:1px solid var(--border);padding:26px 0;text-align:center;
+      color:var(--text-muted);font-size:.88rem}
+
+    .modal-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(2,6,23,.82);
+      backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.open{display:flex}
+    .modal-panel{width:100%;max-width:780px;max-height:90vh;overflow-y:auto;
+      background:var(--bg-card);border:1px solid var(--border-strong);
+      border-radius:var(--radius-lg);padding:22px;
+      box-shadow:0 24px 60px rgba(0,0,0,.65);position:relative}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;
+      gap:12px;margin-bottom:14px}
+    .modal-header h3{font-size:1.15rem}
+    .modal-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
+      background:var(--bg-elevated);color:var(--text-primary);font-size:1.25rem;
+      line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+    .modal-close:hover{border-color:var(--accent);color:var(--accent)}
+    .cert-lightbox-body{text-align:center}
+    .cert-lightbox-img{max-width:100%;max-height:68vh;width:auto;height:auto;
+      object-fit:contain;border-radius:10px;border:1px solid var(--border);
+      display:block;margin:0 auto}
+    .cert-fallback-box{border:1px dashed var(--border-strong);border-radius:12px;
+      padding:14px;background:var(--bg-elevated)}
+    .cert-fallback-note{margin-top:10px;font-size:.85rem;color:var(--text-muted)}
+    .cert-fallback-note code{color:var(--accent)}
+
+    @media (max-width:860px){
+      .hero-grid,.about-edu-grid,.contact-grid{grid-template-columns:1fr}
+      section{padding:64px 0}
+    }
+    @media (max-width:520px){.brand-name{display:none}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Mitku Zerefaw Home">
+        <span class="brand-badge" id="brandBadge">MZ</span>
+        <span class="brand-name">Mitku Zerefaw</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle"
+              aria-label="Toggle dark or light theme" title="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">University of Gondar • Information Systems</div>
+          <h1>Mitku Zerefaw</h1>
+          <p class="hero-role">Information Systems Student &amp; Aspiring Web &amp; Systems Developer</p>
+          <p class="hero-desc">
+            Building structured, accessible web interfaces and practical information system solutions while studying at the University of Gondar in Ethiopia.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Student Profile Summary">
+          <div class="avatar-wrap">
+            <div class="avatar" id="avatarBox">MZ</div>
+            <button type="button" class="avatar-upload-btn" id="profileUploadBtn"
+                    title="ፎቶ አስገባ / Upload Photo" aria-label="Upload profile photo">📷</button>
+            <input type="file" id="profileFileInput" accept="image/*" hidden />
+          </div>
+          <h2>Mitku Zerefaw</h2>
+          <!-- ID Number below Mitku Zerefaw -->
+          <div class="profile-id-badge">ID No: 01856/17</div>
+          <p>B.Sc. Information Systems • Gondar, Ethiopia</p>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-val">UoG</div>
+              <div class="stat-label">University of Gondar</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">2</div>
+              <div class="stat-label">Verified Certificates</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Education -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Profile</span>
+          <h2 class="section-title">About &amp; Education</h2>
+        </div>
+        <div class="about-edu-grid">
+          <div class="card">
+            <p class="about-text">
+              I am an Information Systems student at the University of Gondar focused on front-end web development, databases, and structured system design. I enjoy turning academic concepts into clean, practical digital tools.
+            </p>
+          </div>
+          <div class="card edu-card">
+            <span class="edu-badge">Current Education</span>
+            <h3>B.Sc. in Information Systems</h3>
+            <p class="edu-school">University of Gondar (UoG)</p>
+            <p class="edu-meta">Gondar, Ethiopia • Undergraduate Student • ID No: 01856/17</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Capabilities</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">Current student proficiency across core web, programming, database, and systems topics.</p>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portfolio</span>
+          <h2 class="section-title">Academic &amp; Starter Projects</h2>
+          <p class="section-subtitle">Filter projects by category or inspect details in a modal.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="web">Web</button>
+          <button type="button" class="filter-btn" data-filter="systems">Systems &amp; Data</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Credentials</span>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-subtitle">Select "View Certificate" to open the full-size certificate image.</p>
+        </div>
+
+        <div class="certs-grid">
+          <article class="cert-card">
+            <div>
+              <div class="cert-issuer">Udacity</div>
+              <h3>Programming Fundamentals</h3>
+              <p class="cert-meta">Signed by Kai Roemmelt • Verified Credential</p>
+              <p class="cert-desc">Foundational training in structured logic, problem decomposition, and core programming principles.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" data-cert="udacity">View Certificate</button>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div>
+              <div class="cert-issuer">The Udara Project</div>
+              <h3>Virtual AI Class</h3>
+              <p class="cert-meta">ID: cmrivopn10e0r1417pywz7gbm</p>
+              <p class="cert-desc">Completion of virtual artificial intelligence coursework covering core AI concepts and modern workflows.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" data-cert="udara">View Certificate</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-subtitle">Reach out via email, Telegram, or the message form below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-channels">
+            <div class="channel-box">
+              <div class="channel-label">Email</div>
+              <div class="channel-value">mitkuzerefaw@gmail.com</div>
+              <div class="channel-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn">Copy Email</button>
+                <a href="mailto:mitkuzerefaw@gmail.com" class="btn btn-primary btn-sm">Send Email</a>
+              </div>
+            </div>
+
+            <div class="channel-box">
+              <div class="channel-label">Telegram</div>
+              <div class="channel-value">@mitku18</div>
+              <div class="channel-actions">
+                <a href="https://t.me/mitku18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Telegram</a>
+              </div>
+            </div>
+
+            <div class="channel-box">
+              <div class="channel-label">Location</div>
+              <div class="channel-value">University of Gondar, Gondar, Ethiopia</div>
+            </div>
+          </div>
+
+          <form class="card" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" class="form-control" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" name="email" class="form-control" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" class="form-control" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Mitku Zerefaw • Information Systems, University of Gondar</p>
+    </div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="projectModalTitle">Project Title</h3>
+        <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close project modal">&times;</button>
+      </div>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="certModalTitle">Certificate</h3>
+        <button type="button" class="modal-close" id="closeCertModal" aria-label="Close certificate modal">&times;</button>
+      </div>
+      <div class="cert-lightbox-body" id="certModalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ---------- 1. Theme Toggle ----------
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon   = document.getElementById('themeIcon');
+      const rootHtml    = document.documentElement;
+
+      function applyTheme(theme) {
+        rootHtml.setAttribute('data-theme', theme);
+        try { localStorage.setItem('mz_portfolio_theme', theme); } catch {}
+        if (themeIcon) themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      }
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem('mz_portfolio_theme') || 'dark'; } catch {}
+      applyTheme(savedTheme);
+
+      themeToggle?.addEventListener('click', () => {
+        const next = rootHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      // ---------- Image Compression & Storage Helper ----------
+      function compressImageFile(file, maxSize = 800, quality = 0.85) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('File read error'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Image decode error'));
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > height && width > maxSize) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else if (height >= width && height > maxSize) {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function safeStore(key, value) {
+        try {
+          localStorage.setItem(key, value);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function safeRead(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      }
+
+      // ---------- 2. Profile Photo Upload + Auto profile.jpg ----------
+      const avatarBox        = document.getElementById('avatarBox');
+      const brandBadge       = document.getElementById('brandBadge');
+      const profileUploadBtn = document.getElementById('profileUploadBtn');
+      const profileFileInput = document.getElementById('profileFileInput');
+
+      function renderProfilePhoto(dataUrl) {
+        if (!avatarBox) return;
+        avatarBox.innerHTML = `<img src="${dataUrl}" alt="Mitku Zerefaw" />`;
+        if (brandBadge) {
+          brandBadge.innerHTML = `<img src="${dataUrl}" alt="MZ" />`;
+        }
+      }
+
+      function renderProfileInitials() {
+        if (avatarBox) avatarBox.textContent = 'MZ';
+        if (brandBadge) brandBadge.textContent = 'MZ';
+      }
+
+      const savedProfile = safeRead('mz_profile_photo');
+      if (savedProfile) {
+        renderProfilePhoto(savedProfile);
+      } else {
+        const testImg = new Image();
+        testImg.onload = () => renderProfilePhoto('profile.jpg');
+        testImg.onerror = () => renderProfileInitials();
+        testImg.src = 'profile.jpg';
+      }
+
+      profileUploadBtn?.addEventListener('click', () => profileFileInput?.click());
+
+      profileFileInput?.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 600, 0.85);
+          renderProfilePhoto(dataUrl);
+          safeStore('mz_profile_photo', dataUrl);
+        } catch {
+          alert('ፎቶውን ማስገባት አልተቻለም። እባክህ እንደገና ሞክር።');
+        }
+        e.target.value = '';
+      });
+
+      // ---------- 3. Skills ----------
+      const skills = [
+        { name: 'HTML5', level: 60 },
+        { name: 'CSS3 / Responsive Design', level: 55 },
+        { name: 'JavaScript', level: 40 },
+        { name: 'Programming Fundamentals (Python / C++)', level: 50 },
+        { name: 'Database Systems (SQL)', level: 45 },
+        { name: 'Systems Analysis & Design', level: 50 },
+        { name: 'AI / Agentic AI Concepts', level: 25 }
+      ];
+
+      const skillsGrid = document.getElementById('skillsGrid');
+      if (skillsGrid) {
+        skillsGrid.innerHTML = skills.map(s => `
+          <div class="skill-item">
+            <div class="skill-top">
+              <span class="skill-name">${s.name}</span>
+              <span class="skill-pct">${s.level}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-level="${s.level}"></div>
+            </div>
+          </div>
+        `).join('');
+
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+              if (e.isIntersecting) {
+                e.target.querySelectorAll('.progress-fill').forEach(bar => {
+                  bar.style.width = bar.dataset.level + '%';
+                });
+                obs.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.2 });
+          obs.observe(skillsGrid);
+        } else {
+          skillsGrid.querySelectorAll('.progress-fill').forEach(bar => {
+            bar.style.width = bar.dataset.level + '%';
+          });
+        }
+      }
+
+      // ---------- 4. Projects ----------
+      const projects = [
+        {
+          id: 'campus-portal',
+          title: 'UoG Student Course & Schedule Planner',
+          category: 'web',
+          typeLabel: 'Web Development',
+          summary: 'Responsive weekly timetable and coursework tracker designed for university students.',
+          details: 'Built with semantic HTML5, CSS3 grid layouts, and client-side JavaScript state persistence so students can organize weekly classes, assignments, and study priorities cleanly on desktop or mobile.',
+          stack: ['HTML5', 'CSS3', 'JavaScript']
+        },
+        {
+          id: 'library-db',
+          title: 'Academic Resource & Borrowing Schema',
+          category: 'systems',
+          typeLabel: 'Systems & Database',
+          summary: 'Relational database design and workflow model for tracking student book and lab loans.',
+          details: 'Models normalized entities for students, academic items, loan transactions, and due-date status using structured SQL tables and entity-relationship concepts.',
+          stack: ['SQL', 'ERD Design', 'Systems Analysis']
+        },
+        {
+          id: 'ai-study-assistant',
+          title: 'Study Notes & Concept Breakdown Helper',
+          category: 'ai',
+          typeLabel: 'AI Concepts',
+          summary: 'Structured prompt templates and study workflow for summarizing Information Systems topics.',
+          details: 'Explores practical AI workflows for breaking down technical definitions, generating practice questions, and reviewing systems concepts step by step.',
+          stack: ['AI Workflows', 'Prompt Design', 'JavaScript']
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projectsGrid');
+      if (projectsGrid) {
+        projectsGrid.innerHTML = projects.map(p => `
+          <article class="project-card" data-category="${p.category}">
+            <div>
+              <div class="project-type">${p.typeLabel}</div>
+              <h3>${p.title}</h3>
+              <p>${p.summary}</p>
+              <div class="tags">${p.stack.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" data-project="${p.id}">Details</button>
+            </div>
+          </article>
+        `).join('');
+
+        projectsGrid.addEventListener('click', e => {
+          const btn = e.target.closest('[data-project]');
+          if (btn) openProjectModal(btn.dataset.project);
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.project-card').forEach(card => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      const projectModal      = document.getElementById('projectModal');
+      const projectModalTitle = document.getElementById('projectModalTitle');
+      const projectModalBody  = document.getElementById('projectModalBody');
+
+      function openProjectModal(id) {
+        const proj = projects.find(p => p.id === id);
+        if (!proj || !projectModal || !projectModalTitle || !projectModalBody) return;
+        projectModalTitle.textContent = proj.title;
+        projectModalBody.innerHTML = `
+          <p class="project-type">${proj.typeLabel}</p>
+          <p style="color:var(--text-secondary);margin-bottom:14px;">${proj.details}</p>
+          <div class="tags">${proj.stack.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        `;
+        projectModal.classList.add('open');
+      }
+
+      document.getElementById('closeProjectModal')?.addEventListener('click', () => {
+        projectModal?.classList.remove('open');
+      });
+
+      // ---------- 5. Certificates (View Only) ----------
+      const certificates = {
+        udacity: {
+          title: 'Udacity — Programming Fundamentals',
+          img: 'certificates/udacity-programming-fundamentals.jpg',
+          fallbackSvg: `
+            <svg viewBox="0 0 800 520" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-height:60vh;border-radius:8px;background:#0f172a;">
+              <rect x="18" y="18" width="764" height="484" rx="14" fill="none" stroke="#eab308" stroke-width="3"/>
+              <rect x="30" y="30" width="740" height="460" rx="10" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <text x="400" y="105" text-anchor="middle" fill="#eab308" font-size="22" font-weight="700" font-family="Inter,sans-serif">UDACITY</text>
+              <text x="400" y="155" text-anchor="middle" fill="#f8fafc" font-size="34" font-weight="800" font-family="Inter,sans-serif">Certificate of Completion</text>
+              <text x="400" y="210" text-anchor="middle" fill="#94a3b8" font-size="18" font-family="Inter,sans-serif">Awarded to</text>
+              <text x="400" y="255" text-anchor="middle" fill="#facc15" font-size="30" font-weight="700" font-family="Inter,sans-serif">Mitku Zerefaw</text>
+              <text x="400" y="310" text-anchor="middle" fill="#e2e8f0" font-size="24" font-weight="600" font-family="Inter,sans-serif">Programming Fundamentals</text>
+              <line x1="250" y1="395" x2="550" y2="395" stroke="#475569" stroke-width="1.5"/>
+              <text x="400" y="425" text-anchor="middle" fill="#cbd5e1" font-size="16" font-family="Inter,sans-serif">Signed by Kai Roemmelt</text>
+            </svg>`
+        },
+        udara: {
+          title: 'The Udara Project — Virtual AI Class',
+          img: 'certificates/udara-project-ai.jpg',
+          fallbackSvg: `
+            <svg viewBox="0 0 800 520" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-height:60vh;border-radius:8px;background:#0f172a;">
+              <rect x="18" y="18" width="764" height="484" rx="14" fill="none" stroke="#eab308" stroke-width="3"/>
+              <rect x="30" y="30" width="740" height="460" rx="10" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <text x="400" y="105" text-anchor="middle" fill="#eab308" font-size="22" font-weight="700" font-family="Inter,sans-serif">THE UDARA PROJECT</text>
+              <text x="400" y="155" text-anchor="middle" fill="#f8fafc" font-size="34" font-weight="800" font-family="Inter,sans-serif">Virtual AI Class</text>
+              <text x="400" y="210" text-anchor="middle" fill="#94a3b8" font-size="18" font-family="Inter,sans-serif">Awarded to</text>
+              <text x="400" y="255" text-anchor="middle" fill="#facc15" font-size="30" font-weight="700" font-family="Inter,sans-serif">Mitku Zerefaw</text>
+              <line x1="230" y1="385" x2="570" y2="385" stroke="#475569" stroke-width="1.5"/>
+              <text x="400" y="418" text-anchor="middle" fill="#cbd5e1" font-size="15" font-family="Inter,sans-serif">Certificate ID: cmrivopn10e0r1417pywz7gbm</text>
+            </svg>`
+        }
+      };
+
+      const certModal        = document.getElementById('certModal');
+      const certModalTitle   = document.getElementById('certModalTitle');
+      const certModalContent = document.getElementById('certModalContent');
+
+      function openCertificateModal(key) {
+        const cert = certificates[key];
+        if (!cert || !certModal || !certModalTitle || !certModalContent) return;
+
+        certModalTitle.textContent = cert.title;
+        certModalContent.innerHTML = `
+          <img
+            src="${cert.img}"
+            alt="${cert.title}"
+            class="cert-lightbox-img"
+            onerror="this.style.display='none'; document.getElementById('certFallback_${key}').style.display='block';"
+          />
+          <div id="certFallback_${key}" class="cert-fallback-box" style="display:none;">
+            ${cert.fallbackSvg}
+            <p class="cert-fallback-note">
+              Place your image file at <code>${cert.img}</code> next to <code>index.html</code> to display your original scan.
+            </p>
+          </div>
+        `;
+        certModal.classList.add('open');
+      }
+
+      document.querySelectorAll('[data-cert]').forEach(btn => {
+        btn.addEventListener('click', () => openCertificateModal(btn.dataset.cert));
+      });
+
+      document.getElementById('closeCertModal')?.addEventListener('click', () => {
+        certModal?.classList.remove('open');
+      });
+
+      // ---------- 6. Modal close handlers ----------
+      [projectModal, certModal].forEach(backdrop => {
+        if (!backdrop) return;
+        backdrop.addEventListener('click', e => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          projectModal?.classList.remove('open');
+          certModal?.classList.remove('open');
+        }
+      });
+
+      // ---------- 7. Active Nav Link on Scroll ----------
+      const sections = document.querySelectorAll('main section[id]');
+      const navItems = document.querySelectorAll('.nav-links a');
+
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        sections.forEach(sec => {
+          if (window.scrollY >= sec.offsetTop - 130) current = sec.id;
+        });
+        navItems.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+      }, { passive: true });
+
+      // ---------- 8. Copy Email ----------
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+          const email = 'mitkuzerefaw@gmail.com';
+          try {
+            await navigator.clipboard.writeText(email);
+            copyEmailBtn.textContent = 'Copied!';
+          } catch {
+            copyEmailBtn.textContent = email;
+          }
+          setTimeout(() => { copyEmailBtn.textContent = 'Copy Email'; }, 1800);
+        });
+      }
+
+      // ---------- 9. Contact Form ----------
+      const contactForm = document.getElementById('contactForm');
+      const formStatus  = document.getElementById('formStatus');
+
+      if (contactForm && formStatus) {
+        contactForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const name    = document.getElementById('senderName').value.trim();
+          const email   = document.getElementById('senderEmail').value.trim();
+          const message = document.getElementById('senderMessage').value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!name || !email || !message) {
+            formStatus.textContent = 'Please fill in your name, email, and message.';
+            formStatus.className   = 'form-status error';
+            return;
+          }
+          if (!emailRegex.test(email)) {
+            formStatus.textContent = 'Please enter a valid email address.';
+            formStatus.className   = 'form-status error';
+            return;
+          }
+
+          const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+          const body    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+          window.location.href = `mailto:mitkuzerefaw@gmail.com?subject=${subject}&body=${body}`;
+
+          formStatus.textContent = 'Opening your email client to send to mitkuzerefaw@gmail.com.';
+          formStatus.className   = 'form-status success';
+          contactForm.reset();
+        });
+      }
+
+      // ---------- 10. Year ----------
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
